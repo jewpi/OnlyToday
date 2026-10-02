@@ -1,0 +1,13 @@
+[Unit]
+Description=DuckDNS 레코드 갱신 (5분마다)
+
+[Timer]
+# EC2 정지→시작 시 공인 IP 가 바뀐다. 5분 안에 스스로 따라잡게 한다.
+OnCalendar=*:0/5
+# 부팅 직후가 IP 가 바뀌는 시점이므로 즉시 한 번 돌린다.
+OnBootSec=30s
+Persistent=true
+AccuracySec=30s
+
+[Install]
+WantedBy=timers.target

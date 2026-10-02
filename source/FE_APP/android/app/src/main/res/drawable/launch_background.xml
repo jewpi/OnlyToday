@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- API 31 미만에서 쓰는 런치 화면. Flutter 첫 프레임이 그려지면 자동으로 사라진다.
+     API 31+ 는 values-v31/styles.xml 의 시스템 스플래시가 대신 표시된다. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@color/brand_background" />
+
+    <item>
+        <bitmap
+            android:gravity="center"
+            android:src="@drawable/splash_icon" />
+    </item>
+</layer-list>

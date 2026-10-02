@@ -1,0 +1,35 @@
+# 환경변수 (API 키) — 절대 커밋 금지
+.env
+data/.env
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# 데이터/DB/로그 (로컬 산출물)
+*.db
+*.sqlite3
+data/db/
+data/logs/
+.local-state/
+
+# IDE
+.vscode/
+.idea/
+
+# 로컬 마이그레이션 백업
+.local-backup-*/
+
+# AI 로컬 산출물
+AI/data/demo_training_data.csv
+AI/models/*.joblib
+!AI/models/recommender.joblib
+!AI/models/lambdamart.joblib
+# 서명 키 — 절대 커밋 금지
+# 유출되면 우리 앱을 사칭한 앱을 배포할 수 있고,
+# 분실하면 이미 설치된 앱을 영구히 업데이트할 수 없다.
+*.jks
+*.keystore
+key.properties

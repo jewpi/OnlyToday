@@ -1,0 +1,101 @@
+name: onlytoday
+
+services:
+  api:
+    build:
+      context: ..
+      dockerfile: api/Dockerfile
+    image: onlytoday-api:local
+    container_name: onlytoday-api
+    environment:
+      DB_PATH: /data/onlytoday.db
+      INTERACTION_DB_PATH: /state/interactions.db
+      RECOMMENDER_MODEL_PATH: /app/models/recommender.joblib
+      LAMBDAMART_MODEL_PATH: /app/models/lambdamart.joblib
+      INTERACTION_RETENTION_DAYS: '180'
+      AUTH_SESSION_DAYS: '30'
+      GOOGLE_WEB_CLIENT_ID: ${GOOGLE_WEB_CLIENT_ID:-}
+      KAKAO_APP_ID: ${KAKAO_APP_ID:-}
+      # 말로 한 검색 문장 해석(/api/v1/search/intent). 요청 경로에서 부르지만
+      # 앱 규칙이 못 푼 문장만 오므로 호출이 드물다. 없으면 기능이 꺼진다.
+      GMS_API_KEY: ${GMS_API_KEY:-}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GMS_GEMINI_BASE_URL: ${GMS_GEMINI_BASE_URL:-https://gms.ssafy.io/gmsapi/generativelanguage.googleapis.com}
+      GMS_TEXT_MODEL: ${GMS_TEXT_MODEL:-gemini-2.5-flash}
+      POSTER_IMAGE_DIR: /state/posters
+      PUBLIC_BASE_URL: ${PUBLIC_BASE_URL:-https://oneulman.duckdns.org}
+      TZ: Asia/Seoul
+      DEFAULT_LAT: '37.5665'
+      DEFAULT_LNG: '126.9780'
+    volumes:
+      - ${ONLYTODAY_DB_DIR:-/srv/onlytoday/db}:/data:ro
+      - onlytoday-state:/state
+    ports:
+      - '127.0.0.1:8000:8000'
+    restart: unless-stopped
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - import urllib.request as u; u.urlopen('http://localhost:8000/api/v1/health').read()
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+
+  # 사용자 요청과 무관하게 일정량만 미리 생성한다. 그래서 홈 API 지연과
+  # 중복 호출이 없고, 모든 사용자가 콘텐츠별 같은 캐시 이미지를 재사용한다.
+  poster-worker:
+    image: onlytoday-api:local
+    container_name: onlytoday-poster-worker
+    depends_on:
+      api:
+        condition: service_healthy
+    command: python poster_worker.py
+    environment:
+      DB_PATH: /data/onlytoday.db
+      INTERACTION_DB_PATH: /state/interactions.db
+      POSTER_IMAGE_DIR: /state/posters
+      PUBLIC_BASE_URL: ${PUBLIC_BASE_URL:-https://oneulman.duckdns.org}
+      GMS_API_KEY: ${GMS_API_KEY:-}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GMS_GEMINI_BASE_URL: ${GMS_GEMINI_BASE_URL:-https://gms.ssafy.io/gmsapi/generativelanguage.googleapis.com}
+      GMS_IMAGE_MODEL: ${GMS_IMAGE_MODEL:-gemini-2.5-flash-image}
+      POSTER_MAX_PER_DAY: ${POSTER_MAX_PER_DAY:-10}
+      POSTER_MAX_PER_RUN: ${POSTER_MAX_PER_RUN:-5}
+      POSTER_WORKER_INTERVAL_SECONDS: ${POSTER_WORKER_INTERVAL_SECONDS:-21600}
+      TZ: Asia/Seoul
+    volumes:
+      - ${ONLYTODAY_DB_DIR:-/srv/onlytoday/db}:/data:ro
+      - onlytoday-state:/state
+    restart: unless-stopped
+
+  # 콘텐츠별 한 줄 소개(추천 이유 앞부분)도 같은 원칙으로 미리 만든다.
+  # 요청 경로는 저장된 문구만 읽으므로 홈 API 지연이 없다.
+  blurb-worker:
+    image: onlytoday-api:local
+    container_name: onlytoday-blurb-worker
+    depends_on:
+      api:
+        condition: service_healthy
+    command: python blurb_worker.py
+    environment:
+      DB_PATH: /data/onlytoday.db
+      INTERACTION_DB_PATH: /state/interactions.db
+      GMS_API_KEY: ${GMS_API_KEY:-}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GMS_GEMINI_BASE_URL: ${GMS_GEMINI_BASE_URL:-https://gms.ssafy.io/gmsapi/generativelanguage.googleapis.com}
+      GMS_TEXT_MODEL: ${GMS_TEXT_MODEL:-gemini-2.5-flash}
+      KOPIS_API_KEY: ${KOPIS_API_KEY:-}
+      BLURB_MAX_PER_DAY: ${BLURB_MAX_PER_DAY:-300}
+      BLURB_MAX_PER_RUN: ${BLURB_MAX_PER_RUN:-120}
+      BLURB_WORKER_INTERVAL_SECONDS: ${BLURB_WORKER_INTERVAL_SECONDS:-3600}
+      TZ: Asia/Seoul
+    volumes:
+      - ${ONLYTODAY_DB_DIR:-/srv/onlytoday/db}:/data:ro
+      - onlytoday-state:/state
+    restart: unless-stopped
+
+volumes:
+  onlytoday-state:

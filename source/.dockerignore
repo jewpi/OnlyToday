@@ -1,0 +1,14 @@
+.git
+.gitlab-ci.yml
+.env
+**/.env
+**/__pycache__
+**/*.pyc
+**/venv
+**/.venv
+FE_APP
+data
+AI/data
+AI/*.py
+*.db
+*.sqlite3

@@ -1,0 +1,15 @@
+{
+  "model_version": "engagement-logreg-demo-v1",
+  "trained_at": "2026-09-07T03:00:15.475623+00:00",
+  "synthetic_training": true,
+  "training_samples": 2400,
+  "test_samples": 600,
+  "positive_rate": 0.3163,
+  "metrics": {
+    "roc_auc": 0.8431,
+    "average_precision": 0.7638,
+    "accuracy": 0.7967,
+    "log_loss": 0.477,
+    "precision_at_5": 0.4342
+  }
+}

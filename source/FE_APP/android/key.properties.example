@@ -1,0 +1,10 @@
+# 이 파일을 key.properties 로 복사한 뒤 실제 값을 채우세요.
+# key.properties 는 .gitignore 처리되어 있습니다 - 절대 커밋하지 마세요.
+#
+# storeFile 의 상대경로는 android/ 디렉터리 기준입니다.
+# 키스토어 파일과 비밀번호는 백엔드 담당자에게 받으세요.
+
+storeFile=oneulman-release.jks
+storePassword=여기에_키스토어_비밀번호
+keyAlias=oneulman
+keyPassword=여기에_키스토어_비밀번호

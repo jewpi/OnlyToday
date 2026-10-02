@@ -1,0 +1,32 @@
+{
+  "model_type": "LambdaMART",
+  "model_version": "lambdamart-synthetic-weather-v3",
+  "trained_at": "2026-09-17T05:57:16.234006+00:00",
+  "synthetic_training": true,
+  "training_rows": 6000,
+  "training_groups": 600,
+  "feature_schema_version": "hybrid-weather-v3",
+  "dataset": {
+    "synthetic": true,
+    "generator": "persona-funnel-weather-v2",
+    "seed": 42,
+    "users": 60,
+    "requests": 600,
+    "candidates_per_request": 10,
+    "action_counts": {
+      "IMPRESSION": 6000,
+      "CLICK": 2451,
+      "DETAIL_VIEW": 1948,
+      "LIKE": 1013,
+      "SHARE": 135,
+      "DISLIKE": 4
+    },
+    "created_at": "2026-09-17T05:56:40.989263+00:00"
+  },
+  "validation": {
+    "method": "temporal_group_80_20",
+    "validation_groups": 120,
+    "ndcg_at_5": 0.7121,
+    "rule_ndcg_at_5": 0.5642
+  }
+}

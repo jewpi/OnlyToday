@@ -1,0 +1,14 @@
+[Unit]
+Description=onlytoday 날씨 판정 배치 (하루 2회)
+
+[Timer]
+# 판정은 base_date(오늘, KST) 기준이라 날이 바뀌면 무효다. 그래서 매일 돌린다.
+#   05:30  사용자가 앱을 열기 전에 오늘 판정을 만들어 둔다
+#   12:30  오전에 갱신된 예보를 반영한다 (예보는 하루 중에도 바뀐다)
+OnCalendar=*-*-* 05,12:30:00 Asia/Seoul
+# EC2 를 껐다 켜서 실행을 놓쳤으면 부팅 후 즉시 한 번 돌린다.
+Persistent=true
+AccuracySec=1min
+
+[Install]
+WantedBy=timers.target

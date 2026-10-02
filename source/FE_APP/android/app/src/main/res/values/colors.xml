@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 오늘만 브랜드 컬러. Flutter 쪽 AppColors 와 값을 맞춘다. -->
+    <color name="brand_background">#FFFDF8</color>
+    <color name="brand_primary">#FC8008</color>
+</resources>

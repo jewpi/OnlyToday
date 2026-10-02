@@ -1,6 +1,7 @@
-# 포트폴리오에는 시연 자료만 보관합니다.
+# 팀 프로젝트 소스 스냅샷에서도 로컬 비밀정보와 빌드 산출물을 제외합니다.
 .env
 .env.*
+!.env.example
 secrets.json
 *.db
 *.sqlite3

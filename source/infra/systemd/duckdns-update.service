@@ -1,0 +1,12 @@
+[Unit]
+Description=DuckDNS 레코드 갱신 (oneulman.duckdns.org)
+Documentation=file:///home/ubuntu/S15P21C104/infra/README.md
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=ubuntu
+Group=ubuntu
+ExecStart=/home/ubuntu/S15P21C104/infra/scripts/duckdns-update.sh
+TimeoutStartSec=60

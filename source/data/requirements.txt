@@ -1,0 +1,4 @@
+pydantic>=2.0
+requests
+python-dotenv
+tzdata  # Windows용 시간대 DB (ZoneInfo("Asia/Seoul") 의존, Linux는 OS 내장)
