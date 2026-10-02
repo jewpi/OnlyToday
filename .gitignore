@@ -1,0 +1,9 @@
+# 포트폴리오에는 시연 자료만 보관합니다.
+.env
+.env.*
+secrets.json
+*.db
+*.sqlite3
+*.apk
+Thumbs.db
+.DS_Store
